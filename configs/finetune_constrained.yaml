@@ -1,0 +1,25 @@
+# Four-step fine-tuning of the pre-trained model with constraints.
+name: finetune_constrained
+init_checkpoint: artifacts/checkpoints/pretrain.ckpt
+
+# Unforced shallow water equations from random Galewsky initial conditions, 6-hourly snapshots for 60 days
+# (step 1 of README.md): 750 trajectories for training (seeds 0-749) and 50 for validation (750-799).
+path_template: data/train/galewsky_gaussian_T85_128x256_60days_seed{seed}.pt
+train_seeds: [0, 750]
+val_seeds: [750, 800]
+# The first 20 days (80 snapshots) are dropped, to let the jet break up.
+num_spinup_steps: 80
+data_on_device: false
+
+checkpoint_dir: artifacts/checkpoints
+
+# The model predicts geopotential and winds, each scaled by the standard deviation of its change over one step
+variables: winds
+data_scale: change
+
+num_steps: 4
+constraints: true
+num_epochs: 5
+batch_size: 16
+learning_rate: 1.0e-5
+final_learning_rate: 1.0e-6

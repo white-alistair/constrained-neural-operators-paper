@@ -1,0 +1,14 @@
+# Tiny CPU configuration used by the tests. The data location and checkpoint directory are set by the tests.
+name: tiny
+wandb: false
+
+nlat: 32
+nlon: 64
+embed_dim: 8
+num_layers: 2
+activation: gelu
+pos_embed: latlon
+
+num_epochs: 2
+batch_size: 2
+weight_decay: 0.0
